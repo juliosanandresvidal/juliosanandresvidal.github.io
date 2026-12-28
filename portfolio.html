@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Julio Dev — Desarrollador Web Full Stack en Madrid o en remoto. PHP, WordPress, JavaScript, Tailwind y jQuery. Experiencia en Adeuve (ADV) y formación DAW." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Julio Dev — Desarrollador Web Full Stack" />
+    <meta property="og:description" content="Desarrollo web responsive, maquetación PSD a HTML, PHP y WordPress. Madrid o remoto." />
+    <meta property="og:locale" content="es_ES" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2a3d'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EJ.%3C/text%3E%3C/svg%3E" />
+    <title>Julio Dev — Desarrollador Web Full Stack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef2f4;
+        --surface: #ffffff;
+        --surface-2: #e3ebef;
+        --ink: #10222f;
+        --ink-soft: #33485a;
+        --muted: #5d7184;
+        --line: #cfdce3;
+        --accent: #0b6e5d;
+        --accent-strong: #084f42;
+        --accent-soft: #d9efe9;
+        --navy: #0f2a3d;
+        --navy-ink: #eaf3f7;
+        --navy-muted: #a9c2d1;
+        --amber: #c47a12;
+        --radius: 18px;
+        --max: 1120px;
+        --shadow: 0 18px 44px rgba(15, 42, 61, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b151d;
+          --surface: #12212e;
+          --surface-2: #182b3b;
+          --ink: #e8f1f6;
+          --ink-soft: #c3d4df;
+          --muted: #93aabb;
+          --line: #263d4f;
+          --accent: #35c4a5;
+          --accent-strong: #6fd8c1;
+          --accent-soft: #123a33;
+          --navy: #0a1e2d;
+          --navy-ink: #eaf3f7;
+          --navy-muted: #9db8c8;
+          --amber: #e0a44a;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+        .reveal { opacity: 1 !important; transform: none !important; }
+      }
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      a { color: var(--accent-strong); }
+      a:focus-visible, button:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+      .wrap { width: min(var(--max), 100% - 2.5rem); margin-inline: auto; }
+
+      /* ---------- Nav ---------- */
+      .nav {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 1rem; min-height: 60px; padding-block: 0.4rem;
+      }
+      .brand {
+        display: inline-flex; align-items: center; gap: 0.65rem;
+        text-decoration: none; color: var(--ink); font-weight: 700;
+        letter-spacing: -0.01em; min-height: 40px;
+      }
+      .brand-mark {
+        display: grid; place-items: center; width: 36px; height: 36px;
+        border-radius: 10px; background: var(--navy); color: #fff;
+        font-family: "IBM Plex Mono", monospace; font-size: 0.95rem; font-weight: 600;
+        flex: none;
+      }
+      .brand small { display: block; font-weight: 500; color: var(--muted); font-size: 0.78rem; line-height: 1.2; }
+      .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+      .nav-links a {
+        display: inline-flex; align-items: center; min-height: 40px;
+        padding: 0.35rem 0.7rem; border-radius: 999px;
+        color: var(--ink-soft); text-decoration: none; font-weight: 500; font-size: 0.95rem;
+      }
+      .nav-links a:hover { background: var(--surface-2); color: var(--ink); }
+      .nav-links a.active { background: var(--accent-soft); color: var(--accent-strong); }
+      .nav-cta {
+        background: var(--accent) !important; color: #fff !important; font-weight: 600 !important;
+        padding-inline: 1rem !important; margin-left: 0.4rem;
+      }
+      @media (prefers-color-scheme: dark) { .nav-cta { color: #06231d !important; } }
+      .nav-cta:hover { background: var(--accent-strong) !important; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: clamp(2.6rem, 7vw, 5.2rem) 0 clamp(2.2rem, 5vw, 3.6rem); }
+      .hero-grid {
+        display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+        gap: clamp(1.8rem, 5vw, 4rem); align-items: center;
+      }
+      .availability {
+        display: inline-flex; align-items: center; gap: 0.55rem;
+        font-family: "IBM Plex Mono", monospace; font-size: 0.83rem; font-weight: 500;
+        color: var(--accent-strong); background: var(--accent-soft);
+        border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+        padding: 0.4rem 0.85rem; border-radius: 999px; margin: 0 0 1.3rem;
+      }
+      .availability::before {
+        content: ""; width: 8px; height: 8px; border-radius: 50%;
+        background: var(--accent); flex: none;
+      }
+      h1 {
+        margin: 0; font-size: clamp(2.5rem, 6.4vw, 4.3rem); line-height: 1.04;
+        letter-spacing: -0.03em; font-weight: 700; text-wrap: balance;
+      }
+      .role {
+        margin: 0.9rem 0 0; font-size: clamp(1.25rem, 3vw, 1.7rem);
+        font-weight: 600; color: var(--accent-strong); letter-spacing: -0.01em;
+      }
+      .role .sep { color: var(--muted); font-weight: 400; }
+      .role .place { color: var(--ink-soft); }
+      .lede { margin: 1.2rem 0 0; font-size: 1.13rem; color: var(--ink-soft); max-width: 36rem; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+        min-height: 50px; padding: 0.75rem 1.5rem; border-radius: 999px;
+        font: inherit; font-weight: 600; font-size: 1rem; text-decoration: none;
+        border: 1.5px solid transparent; cursor: pointer;
+        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+      .btn svg { width: 19px; height: 19px; flex: none; }
+      .btn-primary { background: var(--accent); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #06231d; } }
+      .btn-primary:hover { background: var(--accent-strong); }
+      .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+      .btn-ghost:hover { border-color: var(--accent); color: var(--accent-strong); }
+
+      .profile-card {
+        background: var(--navy); color: var(--navy-ink);
+        border-radius: 22px; padding: 1.7rem; box-shadow: var(--shadow);
+      }
+      .profile-card .mono-label {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.78rem;
+        letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy-muted);
+        margin: 0 0 0.9rem;
+      }
+      .profile-card ul { list-style: none; margin: 0; padding: 0; }
+      .profile-card li {
+        display: flex; justify-content: space-between; gap: 1rem;
+        padding: 0.8rem 0; border-top: 1px solid rgba(234, 243, 247, 0.16);
+        font-size: 0.98rem;
+      }
+      .profile-card li:first-child { border-top: 0; padding-top: 0.1rem; }
+      .profile-card .k { color: var(--navy-muted); flex: none; }
+      .profile-card .v { font-weight: 600; text-align: right; }
+      .stack-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.3rem; }
+      .stack-chips span {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.82rem;
+        border: 1px solid rgba(234, 243, 247, 0.35); border-radius: 999px;
+        padding: 0.28rem 0.75rem;
+      }
+
+      /* ---------- Sections ---------- */
+      section { padding: clamp(2.4rem, 6vw, 4rem) 0; scroll-margin-top: 76px; }
+      .section-head { max-width: 44rem; margin-bottom: 2.2rem; }
+      .section-head .mono-label {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-strong);
+        margin: 0 0 0.6rem;
+      }
+      h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.15; }
+      .section-head p { margin: 0.8rem 0 0; color: var(--ink-soft); font-size: 1.05rem; }
+      .band { background: var(--surface); border-block: 1px solid var(--line); }
+
+      /* Experience */
+      .job {
+        display: grid; grid-template-columns: 220px minmax(0, 1fr);
+        gap: clamp(1.2rem, 4vw, 3rem);
+      }
+      .job-meta .dates {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.9rem; font-weight: 600;
+        color: var(--accent-strong); margin: 0;
+      }
+      .job-meta .company { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.95rem; }
+      .job h3 { margin: 0; font-size: 1.45rem; letter-spacing: -0.01em; }
+      .job .job-sub { margin: 0.3rem 0 0; color: var(--ink-soft); font-weight: 500; }
+      .job p.body { margin: 1rem 0 0; color: var(--ink-soft); max-width: 46rem; }
+      .duties { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.85rem; max-width: 46rem; }
+      .duties li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 0.7rem; color: var(--ink-soft); }
+      .duties .tick {
+        display: grid; place-items: center; width: 24px; height: 24px; margin-top: 2px;
+        border-radius: 50%; background: var(--accent-soft); color: var(--accent-strong);
+      }
+      .duties .tick svg { width: 13px; height: 13px; }
+      .duties strong { color: var(--ink); }
+
+      /* Capabilities */
+      .caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+      .cap {
+        padding: 1.6rem 1.6rem 1.6rem 0; border-bottom: 1px solid var(--line);
+        display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.4rem;
+      }
+      .cap:nth-child(even) { padding-left: 1.6rem; padding-right: 0; border-left: 1px solid var(--line); }
+      .cap .num {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.9rem; font-weight: 600;
+        color: var(--amber); padding-top: 0.3rem;
+      }
+      .cap h3 { margin: 0; font-size: 1.18rem; }
+      .cap p { margin: 0.45rem 0 0; color: var(--ink-soft); font-size: 0.99rem; }
+
+      /* Tech */
+      .tech-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+      .tech-group {
+        background: var(--bg); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 1.5rem;
+      }
+      .band .tech-group { background: var(--bg); }
+      .tech-group h3 { margin: 0 0 1rem; font-size: 1.05rem; display: flex; align-items: baseline; gap: 0.6rem; }
+      .tech-group h3 .mono-label {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; font-weight: 600;
+        letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+      .chips li {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+        padding: 0.38rem 0.9rem; font-size: 0.94rem; font-weight: 500;
+      }
+      .chips li.main { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-soft); font-weight: 600; }
+
+      /* Education */
+      .edu { display: grid; gap: 0; }
+      .edu-item {
+        display: grid; grid-template-columns: 220px minmax(0, 1fr);
+        gap: clamp(1.2rem, 4vw, 3rem); padding: 1.5rem 0;
+        border-top: 1px solid var(--line);
+      }
+      .edu-item:last-child { border-bottom: 1px solid var(--line); }
+      .edu-item .dates {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.9rem; font-weight: 600;
+        color: var(--accent-strong); margin: 0;
+      }
+      .edu-item h3 { margin: 0; font-size: 1.2rem; }
+      .edu-item p { margin: 0.3rem 0 0; color: var(--ink-soft); }
+      .extras {
+        display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem;
+      }
+      .extras span {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 999px; padding: 0.55rem 1.1rem; font-weight: 500; font-size: 0.97rem;
+      }
+      .extras svg { width: 17px; height: 17px; color: var(--accent-strong); flex: none; }
+
+      /* Contact */
+      .contact-card {
+        background: var(--navy); color: var(--navy-ink);
+        border-radius: 26px; padding: clamp(2rem, 6vw, 3.6rem);
+        box-shadow: var(--shadow);
+      }
+      .contact-card h2 { color: #fff; max-width: 22ch; }
+      .contact-card > p { color: var(--navy-muted); max-width: 38rem; margin: 1rem 0 0; font-size: 1.07rem; }
+      .contact-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.1rem; }
+      .btn-light { background: #fff; color: var(--navy); }
+      .btn-light:hover { background: var(--accent-soft); }
+      .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,0.45); }
+      .btn-outline-light:hover { border-color: #fff; }
+      .copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; margin-top: 1.6rem; }
+      .copy-row code {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.98rem;
+        background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.22);
+        padding: 0.55rem 1rem; border-radius: 10px; overflow-wrap: anywhere;
+      }
+      .copy-btn {
+        font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer;
+        min-height: 42px; padding: 0.5rem 1.1rem; border-radius: 999px;
+        background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.45);
+      }
+      .copy-btn:hover { border-color: #fff; }
+      .copy-status { font-size: 0.92rem; color: #7fe3c8; min-height: 1.4em; margin: 0; }
+
+      footer {
+        padding: 2.2rem 0 2.8rem; color: var(--muted); font-size: 0.94rem;
+      }
+      .footer-inner {
+        display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 2rem;
+        border-top: 1px solid var(--line); padding-top: 1.6rem;
+      }
+      footer a { color: var(--ink-soft); display: inline-flex; align-items: center; min-height: 40px; }
+
+      /* Content is always visible; no scroll-reveal hiding. */
+      .reveal, .reveal.in { opacity: 1; transform: none; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .hero-grid { grid-template-columns: 1fr; }
+        .profile-card { max-width: 34rem; }
+        .job, .edu-item { grid-template-columns: 1fr; gap: 0.7rem; }
+        .caps, .tech-grid { grid-template-columns: 1fr; }
+        .cap { padding: 1.4rem 0; }
+        .cap:nth-child(even) { padding-left: 0; border-left: 0; }
+      }
+      @media (max-width: 720px) {
+        .nav-links li:not(:last-child) { display: none; }
+        .brand small { display: none; }
+        .wrap { width: calc(100% - 2rem); }
+        .hero { padding-top: 2.2rem; }
+        .btn { flex: 1 1 auto; }
+        .contact-actions .btn { flex: 1 1 100%; }
+        .profile-card li { flex-direction: column; gap: 0.1rem; }
+        .profile-card .v { text-align: left; }
+      }
+      @media print {
+        .nav, .hero-actions, .contact-actions, .copy-row { display: none !important; }
+        body { background: #fff; }
+        section, .hero { padding: 1.2rem 0; }
+        .reveal { opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#inicio" aria-label="Julio Dev — inicio">
+          <span class="brand-mark" aria-hidden="true">J.</span>
+          <span>Julio Dev<small>Desarrollador Web Full Stack</small></span>
+        </a>
+        <nav aria-label="Secciones">
+          <ul class="nav-links">
+            <li><a href="#experiencia">Experiencia</a></li>
+            <li><a href="#que-hago">Qué hago</a></li>
+            <li><a href="#tecnologias">Tecnologías</a></li>
+            <li><a href="#formacion">Formación</a></li>
+            <li><a class="nav-cta" href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="availability">Madrid o remoto</p>
+            <h1>Julio Dev</h1>
+            <p class="role">Desarrollador Web Full Stack <span class="sep">·</span> <span class="place">Madrid o remoto</span></p>
+            <p class="lede">
+              Desarrollo webs responsive de principio a fin: maquetación a partir de diseños,
+              código PHP y WordPress, formularios que funcionan y textos pensados para posicionar.
+              En Adeuve fui responsable del desarrollo web y coordiné los proyectos junto al equipo de diseño.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="mailto:jsanandresvidal@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                Escríbeme un correo
+              </a>
+              <a class="btn btn-ghost" href="#experiencia">Ver mi experiencia</a>
+              <a class="btn btn-ghost" href="https://es.linkedin.com/in/julio-san-andr%C3%A9s-vidal-55a317317" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <aside class="profile-card" aria-label="Resumen profesional">
+            <p class="mono-label">Resumen</p>
+            <ul>
+              <li><span class="k">Experiencia</span><span class="v">Adeuve (ADV) · 2024–2026</span></li>
+              <li><span class="k">Rol</span><span class="v">Responsable de desarrollo web</span></li>
+              <li><span class="k">Formación</span><span class="v">DAW · Domenico Scarlatti</span></li>
+              <li><span class="k">Idiomas</span><span class="v">Español nativo · Inglés avanzado</span></li>
+              <li><span class="k">Ubicación</span><span class="v">Madrid o remoto</span></li>
+            </ul>
+            <div class="stack-chips" aria-label="Tecnologías principales">
+              <span>PHP</span><span>WordPress</span><span>JavaScript</span>
+              <span>Tailwind</span><span>jQuery</span><span>HTML5</span><span>CSS3</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Experiencia -->
+      <section class="band" id="experiencia">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="mono-label">Experiencia</p>
+            <h2>Responsable de desarrollo web en Adeuve</h2>
+            <p>Del diseño a la publicación: desarrollo, mantenimiento y coordinación de proyectos web para clientes.</p>
+          </div>
+
+          <article class="job reveal">
+            <div class="job-meta">
+              <p class="dates">Feb 2024 — Jul 2026</p>
+              <p class="company">Adeuve (ADV)</p>
+            </div>
+            <div>
+              <h3>Desarrollador Web Full Stack</h3>
+              <p class="job-sub">Responsable del desarrollo web y coordinador de proyectos</p>
+              <p class="body">
+                Trabajé con PHP nativo o WordPress según el proyecto, maquetando diseños a HTML
+                junto al equipo de diseño y manteniendo las webs en producción: formularios,
+                actualización de código y contenido optimizado para buscadores.
+              </p>
+              <ul class="duties">
+                <li>
+                  <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span><strong>Desarrollo web responsive</strong> con HTML, CSS, JavaScript/jQuery y PHP, adaptado a móvil, tablet y escritorio.</span>
+                </li>
+                <li>
+                  <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span><strong>Maquetación PSD a HTML</strong> en colaboración con el equipo de diseño, cuidando el detalle visual.</span>
+                </li>
+                <li>
+                  <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span><strong>Formularios en producción:</strong> mantenimiento con reCAPTCHA v3 para frenar el spam sin fricción para el usuario.</span>
+                </li>
+                <li>
+                  <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span><strong>Adaptación de código PHP</strong> a versiones recientes, manteniendo las webs seguras y compatibles.</span>
+                </li>
+                <li>
+                  <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span><strong>Textos optimizados para SEO</strong> y análisis de palabras clave para mejorar la visibilidad en buscadores.</span>
+                </li>
+                <li>
+                  <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span><strong>Coordinación de proyectos</strong> web, organizando tareas y entregas con el resto del equipo.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Qué hago -->
+      <section id="que-hago">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="mono-label">Qué hago</p>
+            <h2>Lo que puedo aportar a tu proyecto</h2>
+          </div>
+          <div class="caps reveal">
+            <div class="cap">
+              <span class="num">01</span>
+              <div>
+                <h3>Webs responsive</h3>
+                <p>Páginas que se ven y funcionan bien en cualquier pantalla, con HTML5, CSS3, Tailwind y JavaScript.</p>
+              </div>
+            </div>
+            <div class="cap">
+              <span class="num">02</span>
+              <div>
+                <h3>Del diseño al código</h3>
+                <p>Maquetación PSD a HTML fiel al diseño original, trabajando codo a codo con diseñadores.</p>
+              </div>
+            </div>
+            <div class="cap">
+              <span class="num">03</span>
+              <div>
+                <h3>PHP y WordPress</h3>
+                <p>Desarrollo y mantenimiento con PHP nativo o WordPress, según lo que pida cada proyecto.</p>
+              </div>
+            </div>
+            <div class="cap">
+              <span class="num">04</span>
+              <div>
+                <h3>Formularios y mantenimiento</h3>
+                <p>Formularios protegidos con reCAPTCHA v3 y código PHP actualizado a versiones recientes.</p>
+              </div>
+            </div>
+            <div class="cap">
+              <span class="num">05</span>
+              <div>
+                <h3>SEO técnico</h3>
+                <p>Análisis de palabras clave y textos optimizados para que la web se encuentre en buscadores.</p>
+              </div>
+            </div>
+            <div class="cap">
+              <span class="num">06</span>
+              <div>
+                <h3>Coordinación de proyectos</h3>
+                <p>Organización del trabajo web con metodología Scrum y control de versiones con Git.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tecnologías -->
+      <section class="band" id="tecnologias">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="mono-label">Tecnologías</p>
+            <h2>Mi caja de herramientas</h2>
+            <p>El stack principal es el que uso a diario; el resto forma parte de mi formación y experiencia.</p>
+          </div>
+          <div class="tech-grid reveal">
+            <div class="tech-group">
+              <h3>Frontend <span class="mono-label">interfaz</span></h3>
+              <ul class="chips">
+                <li class="main">HTML5</li>
+                <li class="main">CSS3</li>
+                <li class="main">JavaScript</li>
+                <li class="main">jQuery</li>
+                <li class="main">Tailwind</li>
+                <li>React</li>
+                <li>PSD a HTML</li>
+              </ul>
+            </div>
+            <div class="tech-group">
+              <h3>Backend y CMS <span class="mono-label">servidor</span></h3>
+              <ul class="chips">
+                <li class="main">PHP</li>
+                <li class="main">WordPress</li>
+                <li>Java (Spring)</li>
+                <li>Python</li>
+                <li>C++</li>
+                <li>JSON</li>
+                <li>XML</li>
+              </ul>
+            </div>
+            <div class="tech-group">
+              <h3>Datos <span class="mono-label">bases de datos</span></h3>
+              <ul class="chips">
+                <li>MySQL</li>
+                <li>PostgreSQL</li>
+                <li>Firebase</li>
+              </ul>
+            </div>
+            <div class="tech-group">
+              <h3>Herramientas y métodos <span class="mono-label">flujo de trabajo</span></h3>
+              <ul class="chips">
+                <li>Git</li>
+                <li>Photoshop</li>
+                <li>Scrum</li>
+                <li>Análisis de keywords</li>
+                <li>SEO técnico</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formación -->
+      <section id="formacion">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="mono-label">Formación</p>
+            <h2>Formación e idiomas</h2>
+          </div>
+          <div class="edu reveal">
+            <article class="edu-item">
+              <p class="dates">2021 — 2024</p>
+              <div>
+                <h3>Técnico Superior en Desarrollo de Aplicaciones Web (DAW)</h3>
+                <p>Domenico Scarlatti · Aranjuez</p>
+              </div>
+            </article>
+            <article class="edu-item">
+              <p class="dates">Dic 2024</p>
+              <div>
+                <h3>Curso de Python desde cero</h3>
+                <p>OpenWebinars</p>
+              </div>
+            </article>
+            <article class="edu-item">
+              <p class="dates">2019 — 2021</p>
+              <div>
+                <h3>Técnico en Instalaciones de Telecomunicaciones</h3>
+                <p>ECAM · Valdemoro</p>
+              </div>
+            </article>
+          </div>
+          <div class="extras reveal">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Español nativo
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+              Inglés avanzado
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+              Carnet de conducir B y coche propio
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Madrid o remoto
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contacto -->
+      <section id="contacto" style="padding-top: 0;">
+        <div class="wrap">
+          <div class="contact-card reveal">
+            <h2>¿Hablamos de tu próximo proyecto web?</h2>
+            <p>
+              Busco oportunidades como desarrollador web full stack en Madrid o en remoto.
+              Escríbeme y te respondo con mi CV completo.
+            </p>
+            <div class="contact-actions">
+              <a class="btn btn-light" href="mailto:jsanandresvidal@gmail.com?subject=Contacto%20desde%20tu%20portfolio">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                Enviar correo
+              </a>
+              <a class="btn btn-outline-light" href="https://es.linkedin.com/in/julio-san-andr%C3%A9s-vidal-55a317317" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+                Ver LinkedIn
+              </a>
+            </div>
+            <div class="copy-row">
+              <code id="email-text">jsanandresvidal@gmail.com</code>
+              <button class="copy-btn" id="copy-email" type="button">Copiar correo</button>
+              <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>© <span id="year">2026</span> Julio Dev</span>
+        <span>Desarrollador Web Full Stack · Madrid o remoto</span>
+        <a href="#inicio">Volver arriba ↑</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Copy email
+        var btn = document.getElementById('copy-email');
+        var status = document.getElementById('copy-status');
+        var email = document.getElementById('email-text').textContent.trim();
+        btn.addEventListener('click', function () {
+          function done(ok) {
+            status.textContent = ok ? 'Correo copiado.' : 'No se pudo copiar; selecciónalo manualmente.';
+            btn.textContent = ok ? 'Copiado ✓' : 'Copiar correo';
+            setTimeout(function () { status.textContent = ''; btn.textContent = 'Copiar correo'; }, 2600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () { done(true); }, function () { done(false); });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = email;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            done(ok);
+          }
+        });
+
+        // Reveal on scroll
+        var revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          revealEls.forEach(function (el) { io.observe(el); });
+        } else {
+          revealEls.forEach(function (el) { el.classList.add('in'); });
+        }
+
+        // Active nav link
+        var links = document.querySelectorAll('.nav-links a[href^="#"]');
+        var sections = [];
+        links.forEach(function (link) {
+          var target = document.querySelector(link.getAttribute('href'));
+          if (target) sections.push({ link: link, target: target });
+        });
+        if ('IntersectionObserver' in window && sections.length) {
+          var navIo = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                sections.forEach(function (s) {
+                  s.link.classList.toggle('active', s.target === entry.target && !s.link.classList.contains('nav-cta'));
+                });
+              }
+            });
+          }, { rootMargin: '-40% 0px -55% 0px' });
+          sections.forEach(function (s) { navIo.observe(s.target); });
+        }
+      })();
+    </script>
+  </body>
+</html>
